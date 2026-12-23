@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+
+body { margin:0; font-family: Arial, sans-serif; background: #1cc5e7; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display:flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  background: #0a17d8; color: #ffffff; padding: 50px 60px;
+}
+
+/* ---------- Layout: form on left, preview on right ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ---------- Form ---------- */
+.form { background: #e7e12c; padding: 16px; border-radius: 8px; }
+.form h3 { margin: 18px 0 6px; }
+.form input, .form textarea { width: 100%; padding: 7px; margin: 3px 0; }
+.row { display: flex; gap: 6px; }
+.row input { flex: 1; min-width: 0; }
+
+/* ---------- Resume (preview) ---------- */
+.resume {
+  --accent: #2563eb;
+  --pad: 30px;
+  background: #fff;
+  padding: var(--pad);
+  min-height: 297mm;             
+  font-size: 14px;
+}
+.resume h1 { margin: 0; color: var(--accent); }
+.resume h2 { margin: 18px 0 6px; font-size: 16px; color: var(--accent); }
+.resume p  { margin: 3px 0; }
+
+/* Template 1: classic */
+.classic h2 { border-bottom: 2px solid var(--accent); }
+
+/* Template 2: Modern (coloured header) */
+.modern .head {
+  background: var(--accent); color: #fff;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 10px;
+  padding: var(--pad);
+}
+.modern .head h1 { color: #fff; }
+
+/* ---------- Responsive: stack on small screens ---------- */
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  .resume { min-height: 0; }
+}
+
+/* ---------- Print: only the resume, A4 ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .topbar, .form { display: none; }
+  .app { display: block; padding: 0; }
+  .resume {
+    --pad: 15mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="topbar">
+    <b>Resume Builder</b>
+    <label>Template
+      <select id="template">
+        <option value="classic">classic</option>
+        <option value="modern">Modern</option>
+      </select>
+    </label>
+    <label>Colour <input type="color" id="accent" value="#6b5f94"></label>
+    <label>Font
+      <select id="font">
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="'Courier New', monospace">Courier</option>
+        
+      </select>
+    </label>
+    <button onclick="window.print()">Print PDF</button>
+  </div>
+
+  <div class="app">
+
+    <div class="form">
+      <h2>Personal details</h2>
+      <input id="name" placeholder="Full name">
+      <input id="title" placeholder="Job title">
+      <input id="email" placeholder="Email">
+      <input id="phone" placeholder="Phone">
+      <textarea id="summary" rows="3" placeholder="Short summary"></textarea>
+
+      <h3>Education</h3>
+      <div id="education"></div>
+      <button onclick="addRow('education')">+ Add education</button>
+
+      <h3>Skills</h3>
+      <div id="skills"></div>
+      <button onclick="addRow('skills')">+ Add skill</button>
+
+      <h3>Projects</h3>
+      <div id="projects"></div>
+      <button onclick="addRow('projects')">+ Add project</button>
+
+      <h3>Experience</h3>
+      <div id="experience"></div>
+      <button onclick="addRow('experience')">+ Add experience</button>
+    </div>
+
+    <div id="resume" class="resume classic"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
